@@ -37,6 +37,8 @@ Staff is linked to **Atelier Noor** (`salon-noor`). Sign in from Profile, or use
 
 ### Prerequisites
 - [Flutter](https://docs.flutter.dev/get-started/install) 3.12+ (Dart 3.12+)
+- **Android:** Android Studio with SDK 24+ and a device or emulator
+- **iOS:** Xcode 15+ on macOS, CocoaPods (`sudo gem install cocoapods`), and a device or simulator
 
 ### Run locally
 
@@ -46,6 +48,40 @@ cd salon_book
 flutter pub get
 flutter run
 ```
+
+### Run on a specific device
+
+List connected devices, then target one:
+
+```bash
+flutter devices
+flutter run -d <device-id>
+```
+
+Examples:
+
+```bash
+# Android emulator or USB device
+flutter run -d android
+
+# iOS simulator (macOS only)
+flutter run -d ios
+
+# Release build for performance testing
+flutter run --release -d <device-id>
+```
+
+### Android setup notes
+- App ID: `com.glamlot.app`
+- Internet permission is enabled for salon images and Google Fonts
+- Notification permission is requested on first launch (Android 13+)
+- If Gradle fails on first build, open the `android/` folder in Android Studio once to finish SDK setup, then run `flutter doctor --android-licenses`
+
+### iOS setup notes
+- Bundle ID: `com.glamlot.app`
+- After `flutter pub get`, install pods once: `cd ios && pod install && cd ..`
+- For a physical iPhone, open `ios/Runner.xcworkspace` in Xcode, select your team under **Signing & Capabilities**, then run from Xcode or `flutter run`
+- Notification permission is requested when the app initializes reminders
 
 ### Tests & analysis
 

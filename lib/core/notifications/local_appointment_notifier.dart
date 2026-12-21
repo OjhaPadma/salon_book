@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:salon_book/core/notifications/appointment_notifier.dart';
 import 'package:salon_book/core/utils/date_time_utils.dart';
 import 'package:salon_book/domain/models/booking.dart';
@@ -22,12 +23,27 @@ class LocalAppointmentNotifier implements AppointmentNotifier {
     if (kIsWeb) return;
 
     tz_data.initializeTimeZones();
+    try {
+      final timeZoneName = await FlutterTimezone.getLocalTimezone();
+      tz.setLocalLocation(tz.getLocation(timeZoneName));
+    } on Object {
+      // Fall back to the default local location if the device timezone is unavailable.
+    }
+
     const android = AndroidInitializationSettings('@mipmap/ic_launcher');
-    const ios = DarwinInitializationSettings();
+    const ios = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
     await _plugin.initialize(const InitializationSettings(android: android, iOS: ios));
 
     final androidPlugin = _plugin.resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
     await androidPlugin?.requestNotificationsPermission();
+
+    final iosPlugin = _plugin.resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>();
+    await iosPlugin?.requestPermissions(alert: true, badge: true, sound: true);
+
     _ready = true;
   }
 

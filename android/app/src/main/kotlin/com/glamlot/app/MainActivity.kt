@@ -1,4 +1,4 @@
-package com.example.salon_book
+package com.glamlot.app
 
 import io.flutter.embedding.android.FlutterActivity
 
