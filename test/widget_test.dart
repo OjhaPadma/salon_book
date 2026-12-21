@@ -1,30 +1,102 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
+import 'package:google_fonts/google_fonts.dart';
+import 'package:salon_book/core/di/injection.dart';
+import 'package:salon_book/core/routing/app_router.dart';
+import 'package:salon_book/features/auth/presentation/auth_controller.dart';
 import 'package:salon_book/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  TestWidgetsFlutterBinding.ensureInitialized();
+  GoogleFonts.config.allowRuntimeFetching = false;
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+  setUp(() async {
+    await getIt.reset();
+    await configureDependencies();
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  Widget testApp() {
+    final auth = getIt<AuthController>();
+    return GlamSlotApp(router: createAppRouter(auth));
+  }
+
+  testWidgets('cold start lands on Discover with navigation', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pump();
     await tester.pump();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text('Find a quiet chair.'), findsOneWidget);
+    expect(find.text('Discover'), findsWidgets);
+    expect(find.text('Bookings'), findsWidgets);
+    expect(find.text('Profile'), findsWidgets);
+    expect(find.text('Atelier Noor'), findsOneWidget);
+  });
+
+  testWidgets('search narrows the salon list', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.enterText(find.byType(TextField), 'balayage');
+    await tester.pump();
+
+    expect(find.text('Bloom & Blade'), findsOneWidget);
+    expect(find.text('Atelier Noor'), findsNothing);
+  });
+
+  testWidgets('opening a salon starts booking from a service', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.tap(find.text('Atelier Noor'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Signature cut'), findsOneWidget);
+
+    final bookButton = find.byKey(const ValueKey('book-noor-cut'));
+    await tester.ensureVisible(bookButton);
+    await tester.tap(bookButton);
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Choose a time'), findsOneWidget);
+    expect(find.text('Any available'), findsOneWidget);
+
+    await tester.tap(find.text('Choose a time'));
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Available times'), findsOneWidget);
+    expect(find.text('Review booking'), findsOneWidget);
+  });
+
+  testWidgets('bookings tab shows empty state', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pump();
+    await tester.pump();
+
+    await tester.tap(find.text('Bookings').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('No appointments yet'), findsOneWidget);
+    expect(find.text('Upcoming'), findsOneWidget);
+  });
+
+  testWidgets('staff sign-in lands on staff home', (tester) async {
+    await tester.pumpWidget(testApp());
+    await tester.pump();
+    await tester.pump();
+
+    await getIt<AuthController>().signIn(
+      email: 'staff@glamslot.com',
+      password: 'staff',
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Dashboard'), findsOneWidget);
+    expect(find.text('Hello, Meera'), findsOneWidget);
   });
 }
