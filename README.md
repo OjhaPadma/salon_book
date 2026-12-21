@@ -1,5 +1,7 @@
 # GlamSlot
 
+[![CI](https://github.com/OjhaPadma/salon_book/actions/workflows/ci.yml/badge.svg)](https://github.com/OjhaPadma/salon_book/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
+
 A Flutter salon appointment booking app built as a portfolio project. Clients discover salons, book real time slots with conflict-safe availability, and manage appointments. Staff get a live day calendar to mark visits complete or no-show.
 
 **Tagline:** Find a quiet chair.
@@ -99,4 +101,4 @@ Four Bengaluru salons ship with demo data:
 
 ## License
 
-This project is for portfolio and learning purposes.
+MIT. See [LICENSE](LICENSE).
