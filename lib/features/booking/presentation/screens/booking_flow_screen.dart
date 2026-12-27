@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:salon_book/core/constants/app_spacing.dart';
-import 'package:salon_book/core/theme/app_colors.dart';
+import 'package:salon_book/core/theme/app_theme.dart';
 import 'package:salon_book/core/utils/date_time_utils.dart';
 import 'package:salon_book/core/utils/formatters.dart';
 import 'package:salon_book/core/widgets/app_loading_indicator.dart';
@@ -163,17 +163,7 @@ class _ScheduleStep extends StatelessWidget {
                 calendarFormat: CalendarFormat.twoWeeks,
                 availableGestures: AvailableGestures.horizontalSwipe,
                 headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
-                calendarStyle: CalendarStyle(
-                  selectedDecoration: const BoxDecoration(
-                    color: AppColors.terracotta,
-                    shape: BoxShape.circle,
-                  ),
-                  todayDecoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    border: Border.all(color: AppColors.terracotta),
-                  ),
-                  todayTextStyle: theme.textTheme.bodyMedium!,
-                ),
+                calendarStyle: AppTheme.calendarStyle(theme),
                 onDaySelected: (selected, focused) => bloc.add(BookingDayChosen(selected)),
               ),
               const SizedBox(height: AppSpacing.lg),
@@ -199,11 +189,14 @@ class _ScheduleStep extends StatelessWidget {
         SafeArea(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.md),
-            child: FilledButton(
-              onPressed: state.selectedSlot == null
-                  ? null
-                  : () => bloc.add(const BookingContinueToConfirm()),
-              child: const Text('Review booking'),
+            child: SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: state.selectedSlot == null
+                    ? null
+                    : () => bloc.add(const BookingContinueToConfirm()),
+                child: const Text('Review booking'),
+              ),
             ),
           ),
         ),
@@ -294,7 +287,8 @@ class _SuccessStep extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final booking = state.confirmedBooking;
-    return Padding(
+    return Container(
+      alignment: Alignment.center,
       padding: const EdgeInsets.all(AppSpacing.xl),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,

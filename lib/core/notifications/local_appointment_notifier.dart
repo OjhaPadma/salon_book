@@ -22,7 +22,7 @@ class LocalAppointmentNotifier implements AppointmentNotifier {
     if (kIsWeb) return;
 
     tz_data.initializeTimeZones();
-    const android = AndroidInitializationSettings('@mipmap/ic_launcher');
+    const android = AndroidInitializationSettings('@drawable/ic_notification');
     const ios = DarwinInitializationSettings();
     await _plugin.initialize(const InitializationSettings(android: android, iOS: ios));
 

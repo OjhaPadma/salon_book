@@ -1,3 +1,5 @@
+<img src="docs/icon.png" width="88" alt="GlamSlot app icon">
+
 # GlamSlot
 
 [![CI](https://github.com/OjhaPadma/salon_book/actions/workflows/ci.yml/badge.svg)](https://github.com/OjhaPadma/salon_book/actions/workflows/ci.yml) ![Flutter](https://img.shields.io/badge/Flutter-Dart-02569B?logo=flutter) ![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)
@@ -5,6 +7,17 @@
 A Flutter salon appointment booking app built as a portfolio project. Clients discover salons, book real time slots with conflict-safe availability, and manage appointments. Staff get a live day calendar to mark visits complete or no-show.
 
 **Tagline:** Find a quiet chair.
+
+## See it running
+
+**[Watch the 22-second demo](docs/glamslot-demo.mp4)**: a client books a cut, then the salon's staff calendar shows it. Android is on the left, iPhone on the right.
+
+| | Discover | Salon | Pick a time | Bookings | Staff calendar |
+|---|---|---|---|---|---|
+| **Android** | <img src="docs/screenshots/android/1-discover.png" width="150" alt="Android: salon list"> | <img src="docs/screenshots/android/2-salon.png" width="150" alt="Android: salon profile"> | <img src="docs/screenshots/android/3-time.png" width="150" alt="Android: time picker"> | <img src="docs/screenshots/android/4-bookings.png" width="150" alt="Android: bookings"> | <img src="docs/screenshots/android/5-staff.png" width="150" alt="Android: staff calendar"> |
+| **iPhone** | <img src="docs/screenshots/ios/1-discover.png" width="150" alt="iPhone: salon list"> | <img src="docs/screenshots/ios/2-salon.png" width="150" alt="iPhone: salon profile"> | <img src="docs/screenshots/ios/3-time.png" width="150" alt="iPhone: time picker"> | <img src="docs/screenshots/ios/4-bookings.png" width="150" alt="iPhone: bookings"> | <img src="docs/screenshots/ios/5-staff.png" width="150" alt="iPhone: staff calendar"> |
+
+**Try it on Android:** download the APK from the [Releases page](https://github.com/OjhaPadma/salon_book/releases). On iPhone, build it from source with the steps below.
 
 ## Features
 
@@ -49,6 +62,16 @@ flutter pub get
 flutter run
 ```
 
+### Signed Android APK
+
+Create `android/key.properties` (git ignores it) with `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run:
+
+```bash
+flutter build apk --release
+```
+
+Without that file the build falls back to debug keys, so don't publish that APK.
+
 ### Tests & analysis
 
 ```bash
@@ -91,6 +114,8 @@ Four Bengaluru salons ship with demo data:
 - Bloom & Blade
 - The Quiet Chair
 - Maison Pearl
+
+A few demo bookings are created around today's date, so the staff calendar and the client's Upcoming and Past tabs have something to show.
 
 ## Dual-perspective demo
 

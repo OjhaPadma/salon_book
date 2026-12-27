@@ -1,9 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:table_calendar/table_calendar.dart';
 
 import 'app_colors.dart';
 
 abstract final class AppTheme {
+  static CalendarStyle calendarStyle(ThemeData theme) => CalendarStyle(
+    selectedDecoration: const BoxDecoration(color: AppColors.terracotta, shape: BoxShape.circle),
+    todayDecoration: BoxDecoration(
+      shape: BoxShape.circle,
+      border: Border.all(color: AppColors.terracotta),
+    ),
+    todayTextStyle: theme.textTheme.bodyMedium!,
+  );
+
   static ThemeData light() {
     final colorScheme = ColorScheme.light(
       primary: AppColors.terracotta,
@@ -71,6 +82,12 @@ abstract final class AppTheme {
         foregroundColor: colorScheme.onSurface,
         elevation: 0,
         scrolledUnderElevation: 0,
+        // The transparent bar makes Flutter guess a dark background and draw white status icons.
+        systemOverlayStyle: SystemUiOverlayStyle(
+          statusBarColor: Colors.transparent,
+          statusBarBrightness: brightness,
+          statusBarIconBrightness: brightness == Brightness.light ? Brightness.dark : Brightness.light,
+        ),
         centerTitle: false,
         titleTextStyle: textTheme.titleLarge?.copyWith(
           fontWeight: FontWeight.w600,
