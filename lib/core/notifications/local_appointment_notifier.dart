@@ -86,7 +86,8 @@ class LocalAppointmentNotifier implements AppointmentNotifier {
         android: AndroidNotificationDetails('reminders', 'Reminders', importance: Importance.defaultImportance),
         iOS: DarwinNotificationDetails(),
       ),
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      // Inexact alarms can be an hour late, which would make the one-hour reminder useless.
+      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
     );
   }
 
