@@ -16,16 +16,18 @@ class InMemoryBookingRepository implements BookingRepository {
     AppointmentNotifier? notifier,
     SalonRepository? salonRepository,
     DateTime Function()? clock,
+    List<Booking> seed = const [],
   }) : _engine = engine,
        _notifier = notifier ?? NoOpAppointmentNotifier(),
        _salonRepository = salonRepository,
-       _clock = clock ?? DateTime.now;
+       _clock = clock ?? DateTime.now,
+       _bookings = [...seed];
 
   final AvailabilityEngine _engine;
   final AppointmentNotifier _notifier;
   final SalonRepository? _salonRepository;
   final DateTime Function() _clock;
-  final List<Booking> _bookings = [];
+  final List<Booking> _bookings;
   final _controller = StreamController<List<Booking>>.broadcast();
 
   List<Booking> get all => List.unmodifiable(_bookings);

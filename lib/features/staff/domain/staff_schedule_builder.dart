@@ -1,5 +1,6 @@
 import 'package:salon_book/core/constants/guest_ids.dart';
 import 'package:salon_book/data/repositories/seed_auth_repository.dart';
+import 'package:salon_book/data/seed/seed_bookings.dart';
 import 'package:salon_book/domain/models/models.dart';
 
 class StaffScheduleEntry {
@@ -56,6 +57,6 @@ abstract final class StaffScheduleBuilder {
   static String _clientName(String clientId) {
     if (clientId == SeedAuthRepository.client.id) return SeedAuthRepository.client.name;
     if (clientId == GuestIds.client) return 'Guest';
-    return 'Client';
+    return seedClientNames[clientId] ?? 'Client';
   }
 }

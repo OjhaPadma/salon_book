@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:salon_book/core/constants/app_spacing.dart';
 import 'package:salon_book/core/di/injection.dart';
+import 'package:salon_book/core/theme/app_theme.dart';
 import 'package:salon_book/core/utils/date_time_utils.dart';
 import 'package:salon_book/core/widgets/app_loading_indicator.dart';
 import 'package:salon_book/core/widgets/empty_state.dart';
@@ -142,6 +143,7 @@ class _StaffHomeScreenState extends State<StaffHomeScreen> {
                 selectedDayPredicate: (day) => isSameDay(day, _selectedDay),
                 calendarFormat: CalendarFormat.week,
                 headerStyle: const HeaderStyle(formatButtonVisible: false, titleCentered: true),
+                calendarStyle: AppTheme.calendarStyle(theme),
                 onDaySelected: (selected, focused) {
                   setState(() => _selectedDay = DateTimeUtils.startOfDay(selected));
                 },

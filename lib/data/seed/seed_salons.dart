@@ -64,7 +64,7 @@ final List<Salon> seedSalons = [
         title: 'Creative director',
         bio: 'Fifteen years of quiet, architectural cuts.',
         photoUrl:
-            'https://images.unsplash.com/photo-1580618672591-eb180b1a8520?auto=format&fit=crop&w=400&q=80',
+            'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=400&q=80',
         specialties: ['Cuts', 'Color'],
         workingHours: _weekdayHours,
       ),
@@ -110,7 +110,7 @@ final List<Salon> seedSalons = [
     coverUrl:
         'https://images.unsplash.com/photo-1633681926022-84c23e8cb2d6?auto=format&fit=crop&w=1200&q=80',
     galleryUrls: const [
-      'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=800&q=80',
     ],
     latitude: 12.9784,
@@ -179,7 +179,7 @@ final List<Salon> seedSalons = [
     coverUrl:
         'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1200&q=80',
     galleryUrls: const [
-      'https://images.unsplash.com/photo-1503951914875-452162b0f3e1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=800&q=80',
     ],
     latitude: 12.9758,
     longitude: 77.6045,
@@ -238,7 +238,7 @@ final List<Salon> seedSalons = [
     coverUrl:
         'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80',
     galleryUrls: const [
-      'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1522337660859-02fbefca4702?auto=format&fit=crop&w=800&q=80',
       'https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80',
     ],
     latitude: 12.9706,

@@ -17,6 +17,7 @@ class StaffDayCalendar extends StatelessWidget {
   final List<StaffScheduleEntry> entries;
   final ValueChanged<StaffScheduleEntry> onBookingTap;
 
+  static const _headerHeight = 32.0;
   static const _hourHeight = 52.0;
   static const _startHour = 9;
   static const _endHour = 19;
@@ -55,9 +56,10 @@ class _TimeAxis extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return SizedBox(
-      width: 52,
-      height: height,
+    return Container(
+      width: 60,
+      height: height + StaffDayCalendar._headerHeight,
+      padding: const EdgeInsets.only(top: StaffDayCalendar._headerHeight),
       child: Column(
         children: [
           for (var hour = StaffDayCalendar._startHour; hour < StaffDayCalendar._endHour; hour++)
@@ -98,13 +100,13 @@ class _StylistColumn extends StatelessWidget {
     final theme = Theme.of(context);
 
     return Container(
-      width: 156,
+      width: 134,
       margin: const EdgeInsets.only(right: AppSpacing.sm),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+          SizedBox(
+            height: StaffDayCalendar._headerHeight,
             child: Text(
               stylist.name.split(' ').first,
               style: theme.textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
@@ -168,27 +170,21 @@ class _BookingBlock extends StatelessWidget {
         child: InkWell(
           onTap: onTap,
           child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  DateTimeUtils.formatTime(entry.booking.start),
-                  style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
-                ),
-                Text(
-                  entry.service?.name ?? 'Appointment',
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.bodySmall,
-                ),
-                Text(
-                  entry.clientName,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: theme.textTheme.labelSmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ],
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+            // One text block, so a short visit clips instead of overflowing.
+            child: Text.rich(
+              TextSpan(
+                text: '${entry.service?.name ?? 'Appointment'}\n',
+                style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                children: [
+                  TextSpan(
+                    text: entry.clientName,
+                    style: theme.textTheme.bodySmall?.copyWith(color: theme.colorScheme.onSurfaceVariant),
+                  ),
+                ],
+              ),
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
             ),
           ),
         ),

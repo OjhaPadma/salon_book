@@ -5,6 +5,7 @@ import 'package:salon_book/core/notifications/local_appointment_notifier.dart';
 import 'package:salon_book/data/repositories/in_memory_booking_repository.dart';
 import 'package:salon_book/data/repositories/seed_auth_repository.dart';
 import 'package:salon_book/data/repositories/seed_salon_repository.dart';
+import 'package:salon_book/data/seed/seed_bookings.dart';
 import 'package:salon_book/domain/repositories/auth_repository.dart';
 import 'package:salon_book/domain/repositories/booking_repository.dart';
 import 'package:salon_book/domain/repositories/salon_repository.dart';
@@ -38,6 +39,7 @@ Future<void> configureDependencies() async {
       engine: getIt<AvailabilityEngine>(),
       notifier: getIt<AppointmentNotifier>(),
       salonRepository: getIt<SalonRepository>(),
+      seed: seedBookings(DateTime.now()),
     ),
   );
 }

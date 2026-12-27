@@ -14,13 +14,13 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final auth = getIt<AuthController>();
     final theme = Theme.of(context);
-    final user = auth.user;
 
     return Scaffold(
       appBar: AppBar(title: const Text('Profile')),
       body: ListenableBuilder(
         listenable: auth,
         builder: (context, _) {
+          final user = auth.user;
           return ListView(
             padding: const EdgeInsets.fromLTRB(AppSpacing.lg, AppSpacing.sm, AppSpacing.lg, AppSpacing.xxl),
             children: [
